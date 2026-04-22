@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le tesi eccellenti — Vetrina Tesi PAI · Accademia Albertina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..900,0..100;1,9..144,300..900,0..100&family=Manrope:wght@300..800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F6F1E8;
+    --paper-2: #EEE7D8;
+    --ink: #1A1612;
+    --ink-2: #4A433B;
+    --ink-3: #8C8275;
+    --rule: #D9D0BE;
+
+    --alb-gov:   #6E1520;
+    --alb-red:   #B0232B;
+    --alb-red-2: #921A21;
+    --alb-gold:  #C9A45E;
+    --alb-teal:  #1A3137;
+    --alb-cream: #E8E3D4;
+    --alb-cream-2: #B7B0A0;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 152px; }
+  body {
+    margin: 0; padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+    font-weight: 380; font-size: 17px; line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 400; margin: 0; line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  button { font-family: inherit; cursor: pointer; }
+
+  /* ========= HEADER ========= */
+  .govbar { background: var(--alb-gov); color: #fff; font-size: 13px; }
+  .govbar-inner {
+    max-width: 1480px; margin: 0 auto; padding: 7px 32px;
+    display: flex; justify-content: space-between; align-items: center; gap: 24px;
+  }
+  .govbar a {
+    color: rgba(255,255,255,0.92); text-decoration: underline;
+    text-underline-offset: 3px; text-decoration-thickness: 1px;
+    transition: color 0.2s;
+  }
+  .govbar a:hover { color: var(--alb-gold); }
+  .govbar .links { display: flex; gap: 28px; }
+
+  .mainbar {
+    position: sticky; top: 0; z-index: 60;
+    background: var(--alb-red); color: #fff;
+  }
+  .mainbar-inner {
+    max-width: 1480px; margin: 0 auto; padding: 0 32px 0 0;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 24px; min-height: 96px;
+  }
+  .identity { display: flex; align-items: center; gap: 0; }
+  .logo-link { display: flex; align-items: center; height: 96px; padding: 0; margin-right: 28px; }
+  .logo {
+    height: 120px; width: auto; display: block;
+    margin: -22px 0 -22px -12px;
+    transition: opacity 0.2s;
+  }
+  .logo-link:hover .logo { opacity: 0.85; }
+
+  .product-label {
+    padding-left: 28px; margin-left: 0;
+    border-left: 1px solid rgba(255,255,255,0.28);
+  }
+  .product-label .pl-top {
+    font-family: 'Fraunces', serif; font-style: italic;
+    font-size: 18px; color: rgba(255,255,255,0.88);
+    font-variation-settings: 'opsz' 14;
+    margin-bottom: 2px;
+  }
+  .product-label .pl-bot {
+    font-size: 17px; font-weight: 600; color: #fff;
+    letter-spacing: 0.02em; text-transform: uppercase;
+  }
+
+  .mainbar .tools { display: flex; align-items: center; gap: 18px; }
+  .mainbar .tools a {
+    font-size: 13.5px; color: rgba(255,255,255,0.92);
+    letter-spacing: 0.02em; transition: color 0.2s;
+    padding-bottom: 2px;
+  }
+  .mainbar .tools a:hover { color: var(--alb-gold); }
+  .mainbar .tools a.current {
+    color: #fff; border-bottom: 1px solid var(--alb-gold);
+  }
+  .mainbar .icon-btn {
+    width: 38px; height: 38px;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.3);
+    background: transparent; border-radius: 4px;
+    transition: all 0.2s;
+  }
+  .mainbar .icon-btn:hover {
+    background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.55);
+  }
+
+  /* ========= HERO SU PAPER — composizione tonda ========= */
+  .archive-hero {
+    max-width: 1480px; margin: 0 auto;
+    padding: 80px 32px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .archive-hero-text .kicker {
+    font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--alb-red); font-weight: 600;
+    margin-bottom: 28px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .archive-hero-text .kicker::before {
+    content: ""; width: 28px; height: 1px; background: var(--alb-red);
+  }
+  .archive-hero-text h1 {
+    font-size: clamp(56px, 7vw, 104px);
+    font-variation-settings: 'opsz' 144, 'SOFT' 30;
+    color: var(--ink);
+    margin-bottom: 24px;
+    letter-spacing: -0.025em;
+    max-width: 12ch;
+  }
+  .archive-hero-text h1 em {
+    font-style: italic;
+    color: var(--alb-red);
+    font-weight: 350;
+  }
+  .archive-hero-text .intro-text {
+    font-size: 18px; line-height: 1.6;
+    color: var(--ink-2);
+    max-width: 48ch;
+    margin-bottom: 40px;
+  }
+  .archive-hero-text .intro-text em {
+    font-family: 'Fraunces', serif; font-style: italic;
+    color: var(--ink);
+  }
+  .archive-hero-stats {
+    display: flex; gap: 56px;
+    padding-top: 28px;
+    border-top: 1px solid var(--rule);
+  }
+  .archive-hero-stat .num {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(44px, 5vw, 64px);
+    font-variation-settings: 'opsz' 144, 'SOFT' 30;
+    color: var(--alb-red);
+    line-height: 1;
+    margin-bottom: 8px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+  .archive-hero-stat .lbl {
+    font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink-3); font-weight: 600;
+  }
+
+  .archive-hero-visual {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    max-width: 620px;
+    margin: 0 auto;
+  }
+  .archive-hero-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 20px 50px rgba(26, 22, 18, 0.25));
+  }
+
+  /* ========= FILTRI STICKY ========= */
+  .filter-bar {
+    position: sticky; top: 96px; z-index: 55;
+    background: rgba(246, 241, 232, 0.96);
+    backdrop-filter: saturate(160%) blur(10px);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .filter-inner {
+    max-width: 1480px; margin: 0 auto;
+    padding: 18px 32px;
+    display: flex; align-items: center; gap: 20px;
+    flex-wrap: wrap;
+  }
+  .filter-group {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px;
+  }
+  .filter-group-label {
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink-3); font-weight: 600;
+    margin-right: 4px;
+  }
+  .pill {
+    display: inline-flex; align-items: center;
+    padding: 7px 14px;
+    font-size: 13px; font-weight: 500;
+    color: var(--ink-2);
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+  .pill:hover { border-color: var(--ink-2); color: var(--ink); }
+  .pill.active {
+    background: var(--alb-red); color: #fff;
+    border-color: var(--alb-red);
+  }
+  .select-wrap {
+    position: relative;
+    display: inline-flex; align-items: center;
+  }
+  .select-wrap select {
+    appearance: none;
+    padding: 7px 32px 7px 14px;
+    font-size: 13px; font-weight: 500;
+    color: var(--ink-2);
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .select-wrap select:hover { border-color: var(--ink-2); }
+  .select-wrap::after {
+    content: "";
+    position: absolute; right: 14px; top: 50%;
+    transform: translateY(-65%) rotate(45deg);
+    width: 6px; height: 6px;
+    border-right: 1.5px solid var(--ink-3);
+    border-bottom: 1.5px solid var(--ink-3);
+    pointer-events: none;
+  }
+  .search-wrap {
+    position: relative;
+    display: flex; align-items: center;
+    flex: 1; max-width: 320px; min-width: 200px;
+  }
+  .search-wrap input {
+    width: 100%;
+    padding: 8px 12px 8px 36px;
+    font-size: 13px;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    font-family: inherit;
+    transition: border-color 0.2s;
+  }
+  .search-wrap input::placeholder { color: var(--ink-3); }
+  .search-wrap input:focus {
+    outline: none; border-color: var(--alb-red);
+  }
+  .search-wrap .search-icon {
+    position: absolute; left: 12px;
+    color: var(--ink-3); pointer-events: none;
+    display: flex; align-items: center;
+  }
+  .filter-count {
+    margin-left: auto;
+    font-size: 13px; color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+  .filter-count strong {
+    font-weight: 600; color: var(--ink);
+  }
+
+  /* ========= GRIGLIA PER ANNO ========= */
+  .year-block {
+    max-width: 1480px; margin: 0 auto;
+    padding: 80px 32px 20px;
+  }
+  .year-block:first-of-type { padding-top: 72px; }
+  .year-head {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 32px; align-items: baseline;
+    padding-bottom: 32px;
+    margin-bottom: 40px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .year-title {
+    font-size: clamp(42px, 5vw, 72px);
+    font-variation-settings: 'opsz' 144, 'SOFT' 30;
+    letter-spacing: -0.025em;
+  }
+  .year-title em {
+    color: var(--ink-3);
+    font-style: normal;
+    font-weight: 300;
+    margin-left: 8px;
+  }
+  .year-count {
+    font-size: 13px; letter-spacing: 0.06em;
+    color: var(--ink-3);
+    text-transform: uppercase; font-weight: 600;
+    justify-self: end;
+    align-self: end;
+    padding-bottom: 12px;
+  }
+
+  .tesi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  .tesi-card {
+    background: transparent;
+    display: flex; flex-direction: column;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+  .tesi-card:hover { transform: translateY(-4px); }
+  .tesi-card .cover-wrap {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    box-shadow: 0 4px 20px -8px rgba(26, 22, 18, 0.2);
+    transition: box-shadow 0.3s ease;
+  }
+  .tesi-card:hover .cover-wrap {
+    box-shadow: 0 20px 40px -16px rgba(26, 22, 18, 0.35);
+  }
+  .tesi-card .cover-wrap img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .tesi-card:hover .cover-wrap img { transform: scale(1.04); }
+
+  .tesi-meta { padding: 20px 4px 0; }
+  .tesi-area {
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--alb-red); margin-bottom: 10px; font-weight: 600;
+  }
+  .tesi-title {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    line-height: 1.2;
+    font-variation-settings: 'opsz' 36;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+  .tesi-subtitle {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 16px;
+    color: var(--ink-2);
+    margin-bottom: 14px;
+    line-height: 1.3;
+  }
+  .tesi-info {
+    display: flex; gap: 12px; flex-wrap: wrap;
+    font-size: 12.5px;
+    color: var(--ink-3);
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+  }
+  .tesi-info .author { font-weight: 500; color: var(--ink-2); }
+  .tesi-info .sep { color: var(--rule); }
+
+  /* ========= NESSUN RISULTATO ========= */
+  .no-results {
+    max-width: 600px; margin: 80px auto;
+    text-align: center; padding: 60px 32px;
+  }
+  .no-results h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    margin-bottom: 12px;
+    color: var(--ink);
+  }
+  .no-results p {
+    font-size: 15px;
+    color: var(--ink-2);
+    margin-bottom: 24px;
+  }
+  .no-results button {
+    padding: 10px 20px;
+    background: var(--alb-red); color: #fff;
+    border: none; border-radius: 999px;
+    font-size: 13px; font-weight: 600;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .no-results button:hover { background: var(--alb-red-2); }
+
+  /* ========= BOX ARCHIVIO COMPLETO ========= */
+  .archive-note {
+    max-width: 1480px; margin: 80px auto 0;
+    padding: 0 32px 80px;
+  }
+  .archive-note-inner {
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    padding: 48px 56px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: center;
+  }
+  .archive-note h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    font-variation-settings: 'opsz' 36;
+    margin-bottom: 8px;
+  }
+  .archive-note p {
+    font-size: 15px;
+    color: var(--ink-2);
+    margin: 0;
+    line-height: 1.55;
+    max-width: 64ch;
+  }
+  .archive-note a.btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 22px;
+    background: transparent; color: var(--ink);
+    border: 1px solid var(--ink);
+    font-size: 13px; font-weight: 600;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .archive-note a.btn:hover { background: var(--ink); color: var(--paper); }
+
+  /* ========= FOOTER ========= */
+  .bottom-nav {
+    background: var(--alb-teal);
+    color: var(--alb-cream);
+    margin-top: 0;
+  }
+  .footer-meta {
+    max-width: 1480px; margin: 0 auto;
+    padding: 20px 32px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; color: var(--alb-cream-2); letter-spacing: 0.04em;
+  }
+  .footer-meta a { color: var(--alb-cream-2); transition: color 0.2s; }
+  .footer-meta a:hover { color: var(--alb-gold); }
+  .footer-meta .legal { display: flex; gap: 20px; }
+
+  /* ========= BACK TO TOP ========= */
+  .back-to-top {
+    position: fixed; bottom: 28px; right: 28px;
+    width: 48px; height: 48px; border-radius: 50%;
+    background: #fff; color: var(--ink);
+    border: 1px solid var(--rule);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 70;
+    opacity: 0; pointer-events: none;
+    transform: translateY(10px);
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    box-shadow: 0 10px 30px -12px rgba(0,0,0,0.3);
+  }
+  .back-to-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+  .back-to-top:hover { background: var(--alb-red); color: #fff; border-color: var(--alb-red); }
+
+  /* ========= RESPONSIVE ========= */
+  @media (max-width: 1200px) {
+    .tesi-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 1100px) {
+    .govbar .links { gap: 16px; }
+    .product-label { display: none; }
+  }
+  @media (max-width: 900px) {
+    html { scroll-padding-top: 128px; }
+    .archive-hero {
+      grid-template-columns: 1fr; gap: 40px;
+      padding: 40px 24px;
+    }
+    .archive-hero-visual { max-width: 420px; }
+    .archive-hero-stats { gap: 32px; }
+    .filter-inner { padding: 14px 24px; gap: 10px; }
+    .filter-count { width: 100%; text-align: left; margin-left: 0; }
+    .year-block { padding: 48px 24px 20px; }
+    .year-head { grid-template-columns: 1fr auto; }
+    .tesi-grid { grid-template-columns: 1fr; gap: 40px; }
+    .mainbar-inner { min-height: 82px; padding: 0 16px 0 0; }
+    .logo-link { height: 82px; margin-right: 16px; }
+    .logo { height: 82px; margin: -6px 0 -6px -8px; }
+    .filter-bar { top: 82px; }
+    .archive-note-inner { grid-template-columns: 1fr; padding: 32px; gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="govbar">
+  <div class="govbar-inner">
+    <a href="#">Ministero dell'Università e della Ricerca</a>
+    <div class="links">
+      <a href="#">Isidata</a>
+      <a href="#">Amministrazione trasparente</a>
+      <a href="#">albertina.academy ↗</a>
+    </div>
+  </div>
+</div>
+
+<header class="mainbar">
+  <div class="mainbar-inner">
+    <div class="identity">
+      <a href="#" class="logo-link" aria-label="Accademia Albertina">
+        <img src="img/albertina-logo-bianco.svg" alt="Accademia Albertina di Belle Arti di Torino" class="logo">
+      </a>
+      <div class="product-label">
+        <div class="pl-top">Vetrina</div>
+        <div class="pl-bot">Tesi PAI</div>
+      </div>
+    </div>
+    <div class="tools">
+      <a href="#" class="current">Archivio</a>
+      <a href="#">Il progetto</a>
+      <a href="#">Come partecipare</a>
+      <a href="#">Contatti</a>
+      <button class="icon-btn" aria-label="Cerca">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="archive-hero">
+  <div class="archive-hero-text">
+    <div class="kicker">Archivio della vetrina</div>
+    <h1>Le tesi <em>eccellenti</em></h1>
+    <p class="intro-text">
+      La vetrina raccoglie le tesi di <em>Progettazione Artistica per l'Industria</em>
+      che hanno ottenuto la lode o la dignità di pubblicazione. Un'ampia rassegna
+      di ricerche, progetti e materiali prodotti dagli studenti del triennio e
+      del biennio, aggiornata ad ogni sessione di laurea.
+    </p>
+    <div class="archive-hero-stats">
+      <div class="archive-hero-stat">
+        <div class="num">24</div>
+        <div class="lbl">Tesi pubblicate</div>
+      </div>
+      <div class="archive-hero-stat">
+        <div class="num">5</div>
+        <div class="lbl">Anni accademici</div>
+      </div>
+      <div class="archive-hero-stat">
+        <div class="num">18</div>
+        <div class="lbl">Relatori</div>
+      </div>
+    </div>
+  </div>
+  <div class="archive-hero-visual">
+    <img src="img/hero-tesi.png" alt="Composizione delle tesi PAI con stemma dell'Accademia">
+  </div>
+</section>
+
+<!-- FILTRI STICKY -->
+<div class="filter-bar">
+  <div class="filter-inner">
+    <div class="filter-group">
+      <span class="filter-group-label">Livello</span>
+      <button class="pill active">Tutti</button>
+      <button class="pill">Triennio</button>
+      <button class="pill">Biennio</button>
+    </div>
+    <div class="filter-group">
+      <span class="filter-group-label">Area</span>
+      <div class="select-wrap">
+        <select>
+          <option>Tutte le aree</option>
+          <option>Product Design</option>
+          <option>Fashion</option>
+          <option>Exhibit</option>
+          <option>Visual / Graphic</option>
+          <option>Web</option>
+          <option>Altro</option>
+        </select>
+      </div>
+    </div>
+    <div class="filter-group">
+      <span class="filter-group-label">Anno</span>
+      <div class="select-wrap">
+        <select>
+          <option>Tutti gli anni</option>
+          <option>2024 / 2025</option>
+          <option>2023 / 2024</option>
+          <option>2022 / 2023</option>
+          <option>2021 / 2022</option>
+          <option>2020 / 2021</option>
+        </select>
+      </div>
+    </div>
+    <div class="search-wrap">
+      <span class="search-icon">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      </span>
+      <input type="text" placeholder="Cerca per titolo, autore, materiale...">
+    </div>
+    <div class="filter-count"><strong>24</strong> tesi</div>
+  </div>
+</div>
+
+<!-- ANNO 2024/2025 -->
+<section class="year-block">
+  <div class="year-head">
+    <h2 class="year-title">2024 <em>/ 25</em></h2>
+    <span class="year-count">8 tesi pubblicate</span>
+  </div>
+  <div class="tesi-grid">
+
+    <!-- Cambio de Fuerza (usiamo la cover che abbiamo) -->
+    <a href="serafino.html" class="tesi-card">
+      <div class="cover-wrap"><img src="tesi/serafino/immagini/01-book-cover.jpg" alt=""></div>
+      <div class="tesi-meta">
+        <div class="tesi-area">Product · Design for healthcare</div>
+        <div class="tesi-title">Cambio de Fuerza</div>
+        <div class="tesi-subtitle">Oltre il petrolio</div>
+        <div class="tesi-info">
+          <span class="author">Elisa Serafino</span>
+          <span class="sep">·</span>
+          <span>Triennio</span>
+          <span class="sep">·</span>
+          <span>Rel. Maccarrone</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Satellite - Fea -->
+    <a href="fea.html" class="tesi-card">
+      <div class="cover-wrap"><img src="tesi/fea/immagini/copertina.jpg" alt=""></div>
+      <div class="tesi-meta">
+        <div class="tesi-area">Product · Lighting</div>
+        <div class="tesi-title">Satellite</div>
+        <div class="tesi-subtitle">Progettazione di una lampada di porcellana</div>
+        <div class="tesi-info">
+          <span class="author">Maria Fea</span>
+          <span class="sep">·</span>
+          <span>Biennio</span>
+          <span class="sep">·</span>
+          <span>Rel. Maccarrone</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Economia Circolare -->
+    <a href="#" class="tesi-card">
+      <div class="cover-wrap" style="background: #6b5a42; display: flex; align-items: center; justify-content: center;">
+        <div style="color: #fff; font-family: 'Fraunces', serif; font-size: 24px; text-align: center; padding: 20px; font-weight: 500;">ECONOMIA<br>CIRCOLARE<br><em style="font-weight: 300; font-size: 16px;">nel design</em></div>
+      </div>
+      <div class="tesi-meta">
+        <div class="tesi-area">Product · Materiali</div>
+        <div class="tesi-title">Economia circolare nel design</div>
+        <div class="tesi-subtitle">SEParando — un pannello tra materia e suono</div>
+        <div class="tesi-info">
+          <span class="author">Simona Leonardo</span>
+          <span class="sep">·</span>
+          <span>Triennio</span>
+          <span class="sep">·</span>
+          <span>Rel. Maccarrone</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Design Sensoriale -->
+    <a href="#" class="tesi-card">
+      <div class="cover-wrap" style="background: #dce3e8; display: flex; align-items: center; justify-content: center; padding: 40px;">
+        <div style="color: #1a1612; font-family: 'Fraunces', serif; font-size: 22px; text-align: center;">DESIGN<br>SENSORIALE<br><em style="font-weight: 300; font-size: 14px;">nel qui e ora</em></div>
+      </div>
+      <div class="tesi-meta">
+        <div class="tesi-area">Exhibit · Sensorial</div>
+        <div class="tesi-title">Design sensoriale nel qui e ora</div>
+        <div class="tesi-subtitle">Attivare la percezione attraverso il disagio</div>
+        <div class="tesi-info">
+          <span class="author">Nebiat Pattanaro</span>
+          <span class="sep">·</span>
+          <span>Triennio</span>
+          <span class="sep">·</span>
+          <span>Rel. Maccarrone</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Feedback dagli oggetti -->
+    <a href="#" class="tesi-card">
+      <div class="cover-wrap" style="background: #1e2b5a; display: flex; align-items: center; justify-content: center; padding: 40px;">
+        <div style="color: #fff; font-family: 'Fraunces', serif; font-style: italic; font-size: 22px; text-align: center; font-weight: 300;">Feedback<br>dagli oggetti</div>
+      </div>
+      <div class="tesi-meta">
+        <div class="tesi-area">Product · Materiali</div>
+        <div class="tesi-title">Feedback dagli oggetti</div>
+        <div class="tesi-subtitle">Materiali e sensazioni nel product design</div>
+        <div class="tesi-info">
+          <span class="author">Emma Boano</span>
+          <span class="sep">·</span>
+          <span>Biennio</span>
+          <span class="sep">·</span>
+          <span>Rel. Maccarrone</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Progettare con consapevolezza -->
+    <a href="#" class="tesi-card">
+      <div class="cover-wrap" style="background: #1a1612; display: flex; align-items: center; justify-content: center; padding: 40px;">
+        <div style="color: #fff; font-family: 'Fraunces', serif; font-size: 20px; text-align: center; font-weight: 300;">Progettare<br>con consapevolezza<br><span style="font-size: 11px; letter-spacing: 0.15em; display: block; margin-top: 12px; opacity: 0.7;">GUIDA PRATICA</span></div>
+      </div>
+      <div class="tesi-meta">
+        <div class="tesi-area">Editoriale · Metodologia</div>
+        <div class="tesi-title">Progettare con consapevolezza</div>
+        <div class="tesi-subtitle">Una guida pratica al design sensibile</div>
+        <div class="tesi-info">
+          <span class="author">Nebiat Pattanaro</span>
+          <span class="sep">·</span>
+          <span>Triennio</span>
+          <span class="sep">·</span>
+          <span>Rel. Maccarrone</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Trattamenti naturali del legno -->
+    <a href="#" class="tesi-card">
+      <div class="cover-wrap" style="background: #d9c79a; display: flex; align-items: center; justify-content: center; padding: 40px;">
+        <div style="color: #1a1612; font-family: 'Fraunces', serif; font-size: 20px; text-align: center;">I TRATTAMENTI<br>NATURALI<br>DEL LEGNO</div>
+      </div>
+      <div class="tesi-meta">
+        <div class="tesi-area">Product · Materiali</div>
+        <div class="tesi-title">I trattamenti naturali del legno</div>
+        <div class="tesi-subtitle">Alternativi alle vernici pellicolanti</div>
+        <div class="tesi-info">
+          <span class="author">Laura Maida</span>
+          <span class="sep">·</span>
+          <span>Triennio</span>
+          <span class="sep">·</span>
+          <span>Rel. Maccarrone</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Placeholder generico per arrivare a 8 -->
+    <a href="#" class="tesi-card">
+      <div class="cover-wrap" style="background: linear-gradient(135deg, #8a6a4a 0%, #5a3a2a 100%); display: flex; align-items: center; justify-content: center;">
+        <div style="color: #f6f1e8; font-family: 'Fraunces', serif; font-style: italic; font-size: 22px; text-align: center; padding: 20px;">Tesi<br>in arrivo</div>
+      </div>
+      <div class="tesi-meta">
+        <div class="tesi-area">Sessione di luglio 2025</div>
+        <div class="tesi-title">Pubblicazione prevista</div>
+        <div class="tesi-subtitle">In fase di caricamento da parte dell'autore</div>
+        <div class="tesi-info">
+          <span>Prossimamente</span>
+        </div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ANNO 2023/2024 -->
+<section class="year-block">
+  <div class="year-head">
+    <h2 class="year-title">2023 <em>/ 24</em></h2>
+    <span class="year-count">5 tesi pubblicate</span>
+  </div>
+  <div class="tesi-grid">
+    <a href="#" class="tesi-card">
+      <div class="cover-wrap" style="background: linear-gradient(135deg, #4a6a5a 0%, #2a3a30 100%); display: flex; align-items: center; justify-content: center; padding: 40px;">
+        <div style="color: #e8e3d4; font-family: 'Fraunces', serif; font-size: 22px; text-align: center; font-weight: 300;">Cromie<br><em>mediterranee</em></div>
+      </div>
+      <div class="tesi-meta">
+        <div class="tesi-area">Visual / Graphic</div>
+        <div class="tesi-title">Cromie mediterranee</div>
+        <div class="tesi-subtitle">Un'indagine sui pigmenti naturali del Sud Italia</div>
+        <div class="tesi-info">
+          <span class="author">Chiara Rossi</span>
+          <span class="sep">·</span>
+          <span>Biennio</span>
+          <span class="sep">·</span>
+          <span>Rel. Bianchi</span>
+        </div>
+      </div>
+    </a>
+    <a href="#" class="tesi-card">
+      <div class="cover-wrap" style="background: #c9a45e; display: flex; align-items: center; justify-content: center; padding: 40px;">
+        <div style="color: #1a1612; font-family: 'Fraunces', serif; font-size: 22px; text-align: center;">ORO<br>BIANCO<br><em style="font-weight: 300; font-size: 14px;">il sale di Cervia</em></div>
+      </div>
+      <div class="tesi-meta">
+        <div class="tesi-area">Exhibit · Territorio</div>
+        <div class="tesi-title">Oro bianco</div>
+        <div class="tesi-subtitle">Percorso espositivo sul sale di Cervia</div>
+        <div class="tesi-info">
+          <span class="author">Marco Venturini</span>
+          <span class="sep">·</span>
+          <span>Triennio</span>
+          <span class="sep">·</span>
+          <span>Rel. Ferri</span>
+        </div>
+      </div>
+    </a>
+    <a href="#" class="tesi-card">
+      <div class="cover-wrap" style="background: #2a2a2a; display: flex; align-items: center; justify-content: center; padding: 40px;">
+        <div style="color: #fff; font-family: 'Fraunces', serif; font-size: 22px; text-align: center; font-weight: 300;"><em>Tessere</em><br>la luce</div>
+      </div>
+      <div class="tesi-meta">
+        <div class="tesi-area">Fashion · Tessile</div>
+        <div class="tesi-title">Tessere la luce</div>
+        <div class="tesi-subtitle">Tessuti reattivi per abbigliamento sportivo</div>
+        <div class="tesi-info">
+          <span class="author">Giulia Conti</span>
+          <span class="sep">·</span>
+          <span>Biennio</span>
+          <span class="sep">·</span>
+          <span>Rel. Moretti</span>
+        </div>
+      </div>
+    </a>
+    <a href="#" class="tesi-card">
+      <div class="cover-wrap" style="background: #ede5d3; display: flex; align-items: center; justify-content: center; padding: 40px;">
+        <div style="color: #1a1612; font-family: 'Fraunces', serif; font-size: 20px; text-align: center;">CARTA<br>CARBONE<br><em style="font-weight: 300; font-size: 14px;">riuso editoriale</em></div>
+      </div>
+      <div class="tesi-meta">
+        <div class="tesi-area">Editoriale · Sostenibilità</div>
+        <div class="tesi-title">Carta carbone</div>
+        <div class="tesi-subtitle">Un manifesto per il riuso editoriale</div>
+        <div class="tesi-info">
+          <span class="author">Federico Marelli</span>
+          <span class="sep">·</span>
+          <span>Triennio</span>
+          <span class="sep">·</span>
+          <span>Rel. Bianchi</span>
+        </div>
+      </div>
+    </a>
+    <a href="#" class="tesi-card">
+      <div class="cover-wrap" style="background: linear-gradient(135deg, #8a3a3a 0%, #5a1a1a 100%); display: flex; align-items: center; justify-content: center; padding: 40px;">
+        <div style="color: #f6f1e8; font-family: 'Fraunces', serif; font-size: 22px; text-align: center; font-weight: 300;"><em>Rosso</em><br>Torino</div>
+      </div>
+      <div class="tesi-meta">
+        <div class="tesi-area">Visual / Graphic · Identità</div>
+        <div class="tesi-title">Rosso Torino</div>
+        <div class="tesi-subtitle">Identità grafica per botteghe storiche</div>
+        <div class="tesi-info">
+          <span class="author">Valentina Rosa</span>
+          <span class="sep">·</span>
+          <span>Biennio</span>
+          <span class="sep">·</span>
+          <span>Rel. Ferri</span>
+        </div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ANNO 2022/2023 -->
+<section class="year-block">
+  <div class="year-head">
+    <h2 class="year-title">2022 <em>/ 23</em></h2>
+    <span class="year-count">6 tesi pubblicate</span>
+  </div>
+  <div class="tesi-grid">
+    <a href="#" class="tesi-card">
+      <div class="cover-wrap" style="background: #bfd4d9; display: flex; align-items: center; justify-content: center; padding: 40px;">
+        <div style="color: #1a3137; font-family: 'Fraunces', serif; font-size: 22px; text-align: center; font-weight: 300;">LUSSO<br>E SOSTENIBILITÀ<br><em style="font-size: 14px;">a confronto nel packaging</em></div>
+      </div>
+      <div class="tesi-meta">
+        <div class="tesi-area">Product · Packaging</div>
+        <div class="tesi-title">Lusso e sostenibilità</div>
+        <div class="tesi-subtitle">A confronto nel packaging di lusso</div>
+        <div class="tesi-info">
+          <span class="author">Emma Boano</span>
+          <span class="sep">·</span>
+          <span>Triennio</span>
+          <span class="sep">·</span>
+          <span>Rel. Maccarrone · Pepe</span>
+        </div>
+      </div>
+    </a>
+    <a href="#" class="tesi-card">
+      <div class="cover-wrap" style="background: #3a4a3a; display: flex; align-items: center; justify-content: center; padding: 40px;">
+        <div style="color: #e8e3d4; font-family: 'Fraunces', serif; font-size: 22px; text-align: center; font-weight: 300;"><em>Foresta</em><br>urbana</div>
+      </div>
+      <div class="tesi-meta">
+        <div class="tesi-area">Exhibit · Urban</div>
+        <div class="tesi-title">Foresta urbana</div>
+        <div class="tesi-subtitle">Installazione temporanea per piazza Carlina</div>
+        <div class="tesi-info">
+          <span class="author">Luca Bianchi</span>
+          <span class="sep">·</span>
+          <span>Triennio</span>
+          <span class="sep">·</span>
+          <span>Rel. Moretti</span>
+        </div>
+      </div>
+    </a>
+    <a href="#" class="tesi-card">
+      <div class="cover-wrap" style="background: #e8d5c4; display: flex; align-items: center; justify-content: center; padding: 40px;">
+        <div style="color: #5a3a2a; font-family: 'Fraunces', serif; font-size: 20px; text-align: center;">MANI<br>CHE RACCONTANO<br><em style="font-weight: 300; font-size: 14px;">mestieri di bottega</em></div>
+      </div>
+      <div class="tesi-meta">
+        <div class="tesi-area">Visual / Graphic · Documentario</div>
+        <div class="tesi-title">Mani che raccontano</div>
+        <div class="tesi-subtitle">Documentario fotografico sui mestieri di bottega</div>
+        <div class="tesi-info">
+          <span class="author">Sofia Greco</span>
+          <span class="sep">·</span>
+          <span>Biennio</span>
+          <span class="sep">·</span>
+          <span>Rel. Bianchi</span>
+        </div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- NOTA ARCHIVIO COMPLETO -->
+<div class="archive-note">
+  <div class="archive-note-inner">
+    <div>
+      <h3>Cerchi una tesi non in vetrina?</h3>
+      <p>
+        Le tesi di tutti gli studenti del corso PAI, anche quelle non selezionate
+        per la vetrina, sono consultabili nell'archivio istituzionale dell'Accademia Albertina,
+        con scheda bibliografica essenziale e PDF integrale.
+      </p>
+    </div>
+    <a href="#" class="btn">Archivio completo PAI →</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="bottom-nav">
+  <div class="footer-meta">
+    <span>Vetrina Tesi PAI · v.0.2</span>
+    <div class="legal">
+      <a href="#">Privacy</a>
+      <a href="#">Accessibilità</a>
+      <a href="#">Crediti</a>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Torna all'inizio">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+  // Back to top
+  const btt = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    btt.classList.toggle('visible', window.scrollY > 600);
+  });
+  btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // Filter pills interattivi (demo)
+  document.querySelectorAll('.filter-group .pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      const group = pill.parentElement;
+      group.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
