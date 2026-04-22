@@ -1,0 +1,8 @@
+Metti qui i 4 PDF di Cambio de Fuerza che hai già sul tuo Mac:
+
+  serafino_tesi.pdf       (tesi integrale)
+  serafino_book.pdf       (progetto 1: guida Bioplastic)
+  serafino_prototipo.pdf  (progetto 2: documentazione cuscinetto)
+  serafino_mammopad.pdf   (progetto 3: pitch di brand)
+
+serafino.html li cerca in questa posizione con questi nomi esatti.
